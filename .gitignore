@@ -22,3 +22,6 @@ Thumbs.db
 # Ruff cache
 .ruff_cache/
 .agentmaster/
+
+# Local Claude Code settings (per-clone, not shared)
+/.claude
