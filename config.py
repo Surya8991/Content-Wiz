@@ -122,8 +122,8 @@ BRANDS = CONFIG["brands"]
 def _hostname(url):
     """Extract a lowercased hostname from `url`, tolerating scheme-less input.
 
-    `edstellar.com`, `www.edstellar.com`, `https://edstellar.com/x?y=1`, and
-    `mailto:foo@edstellar.com` all normalize to `edstellar.com` (www stripped).
+    `brightpath.example`, `www.brightpath.example`, `https://brightpath.example/x?y=1`, and
+    `mailto:foo@brightpath.example` all normalize to `brightpath.example` (www stripped).
     """
     from urllib.parse import urlparse
 
@@ -142,9 +142,9 @@ def brand_for_url(url):
     """Return the brand dict for a URL by matching its hostname against the
     registered brand keys in `config.json`, or None.
 
-    A brand key `edstellar.com` matches hostnames `edstellar.com` and
-    `blog.edstellar.com`, but NOT `edstellar.com.attacker.com` or
-    `notedstellar.com` — the previous naive `in` check accepted both, which
+    A brand key `brightpath.example` matches hostnames `brightpath.example` and
+    `blog.brightpath.example`, but NOT `brightpath.example.attacker.com` or
+    `notbrightpath.example` — the previous naive `in` check accepted both, which
     let a lookalike URL borrow a real brand's audience and voice.
     """
     if not url:

@@ -7,7 +7,7 @@ holds a `brands` map keyed by domain, where each entry defines a brand's name,
 description, audience, hashtag, and market register. Pass `--url yourdomain.com`
 when generating and the audience and voice auto-fill from the matching brand
 entry; without a matching entry (or without `--url`), it falls back to neutral
-defaults. `--audience` always overrides. Edstellar and Invensis Learning ship as
+defaults. `--audience` always overrides. Brightpath and Skillharbor ship as
 working example brands, plus a placeholder creator-brand entry - edit them,
 delete them, or add your own.
 
@@ -275,8 +275,8 @@ One document per channel. Each doc contains: goal and metric, core principles, r
 ## Prompt Files (`prompts/`)
 
 All prompts reference `_Brand_Detection_Rules.txt` for brand auto-detection. Brands are
-defined in `config.json`'s `brands` map (keyed by domain); `edstellar.com` and
-`invensislearning.com` ship as examples, and you can add your own brand's domain there.
+defined in `config.json`'s `brands` map (keyed by domain); `brightpath.example` and
+`skillharbor.example` ship as examples, and you can add your own brand's domain there.
 
 ### Core Content Prompts (upgraded with strategy frameworks)
 
@@ -833,6 +833,6 @@ audience, hashtag, and market register.
 
 | Domain | Brand | Market | Description |
 |--------|-------|--------|-------------|
-| edstellar.com | Edstellar | b2b | Global corporate training company delivering high-impact training solutions for enterprise teams |
-| invensislearning.com | Invensis Learning | b2b | Global professional training and certification provider across project management, IT service management, agile, and cybersecurity |
+| brightpath.example | Brightpath | b2b | Global corporate training company delivering high-impact training solutions for enterprise teams |
+| skillharbor.example | Skillharbor | b2b | Global professional training and certification provider across project management, IT service management, agile, and cybersecurity |
 | example-creator.com | `[YOUR NAME]` placeholder | creator | A deliberately unusable placeholder entry showing the creator/personal-brand register - replace every `[BRACKETED]` field with a real creator's details (or delete) before publishing anything generated from it |

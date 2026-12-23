@@ -86,8 +86,8 @@ class CtaPlaceholderPresenceTests(unittest.TestCase):
 
 class CtaInjectionTests(unittest.TestCase):
     def test_cta_replaces_placeholder(self):
-        out = generate.inject_cta("Visit [INSERT CTA LINK] now", "https://edstellar.com")
-        self.assertIn("https://edstellar.com", out)
+        out = generate.inject_cta("Visit [INSERT CTA LINK] now", "https://brightpath.example")
+        self.assertIn("https://brightpath.example", out)
         self.assertNotIn("[INSERT CTA LINK]", out)
 
     def test_cta_none_is_noop(self):
@@ -168,9 +168,9 @@ class ConfigTests(unittest.TestCase):
 
     def test_brand_lookup_by_url(self):
         import config
-        brand = config.brand_for_url("https://www.edstellar.com/blog/x")
+        brand = config.brand_for_url("https://www.brightpath.example/blog/x")
         self.assertIsNotNone(brand)
-        self.assertEqual(brand["name"], "Edstellar")
+        self.assertEqual(brand["name"], "Brightpath")
 
     def test_brand_lookup_unknown_returns_none(self):
         import config
@@ -178,19 +178,19 @@ class ConfigTests(unittest.TestCase):
 
     def test_platform_override_wins_when_present(self):
         import config
-        brand = config.BRANDS["edstellar.com"]
+        brand = config.BRANDS["brightpath.example"]
         result = config.audience_for_platform(brand, "livejournal")
         self.assertEqual(result, brand["platform_audience_overrides"]["livejournal"])
 
     def test_platform_override_falls_back_to_brand_audience(self):
         import config
-        brand = config.BRANDS["edstellar.com"]
+        brand = config.BRANDS["brightpath.example"]
         result = config.audience_for_platform(brand, "some_platform_with_no_override")
         self.assertEqual(result, brand["audience"])
 
     def test_platform_override_no_platform_key_falls_back(self):
         import config
-        brand = config.BRANDS["edstellar.com"]
+        brand = config.BRANDS["brightpath.example"]
         self.assertEqual(config.audience_for_platform(brand), brand["audience"])
 
     def test_platform_override_no_brand_returns_none(self):
@@ -207,13 +207,13 @@ class ConfigTests(unittest.TestCase):
 
 class AudienceResolutionTests(unittest.TestCase):
     def test_explicit_audience_wins_over_url(self):
-        result = generate.resolve_audience("custom audience", "https://www.edstellar.com")
+        result = generate.resolve_audience("custom audience", "https://www.brightpath.example")
         self.assertEqual(result, "custom audience")
 
     def test_url_resolves_configured_brand_audience(self):
         import config
-        expected = config.BRANDS["edstellar.com"]["audience"]
-        result = generate.resolve_audience(None, "https://www.edstellar.com/blog/x")
+        expected = config.BRANDS["brightpath.example"]["audience"]
+        result = generate.resolve_audience(None, "https://www.brightpath.example/blog/x")
         self.assertEqual(result, expected)
 
     def test_unconfigured_url_falls_back_to_default(self):
@@ -226,19 +226,19 @@ class AudienceResolutionTests(unittest.TestCase):
 
     def test_platform_override_wins_over_brand_default_audience(self):
         import config
-        expected = config.BRANDS["edstellar.com"]["platform_audience_overrides"]["livejournal"]
-        result = generate.resolve_audience(None, "https://www.edstellar.com", "livejournal")
+        expected = config.BRANDS["brightpath.example"]["platform_audience_overrides"]["livejournal"]
+        result = generate.resolve_audience(None, "https://www.brightpath.example", "livejournal")
         self.assertEqual(result, expected)
-        self.assertNotEqual(result, config.BRANDS["edstellar.com"]["audience"])
+        self.assertNotEqual(result, config.BRANDS["brightpath.example"]["audience"])
 
     def test_platform_without_override_falls_back_to_brand_default(self):
         import config
-        expected = config.BRANDS["edstellar.com"]["audience"]
-        result = generate.resolve_audience(None, "https://www.edstellar.com", "gmb")
+        expected = config.BRANDS["brightpath.example"]["audience"]
+        result = generate.resolve_audience(None, "https://www.brightpath.example", "gmb")
         self.assertEqual(result, expected)
 
     def test_explicit_audience_wins_over_platform_override(self):
-        result = generate.resolve_audience("custom audience", "https://www.edstellar.com", "livejournal")
+        result = generate.resolve_audience("custom audience", "https://www.brightpath.example", "livejournal")
         self.assertEqual(result, "custom audience")
 
 
@@ -257,7 +257,7 @@ class MarketRegisterTests(unittest.TestCase):
 
     def test_configured_markets_resolve(self):
         import config
-        self.assertEqual(config.market_for_brand(config.BRANDS["edstellar.com"]), "b2b")
+        self.assertEqual(config.market_for_brand(config.BRANDS["brightpath.example"]), "b2b")
         self.assertEqual(config.market_for_brand(config.BRANDS["example-creator.com"]), "creator")
 
     def test_market_voice_falls_back_to_b2b(self):
@@ -282,7 +282,7 @@ class ParseBulkRowMarketTests(unittest.TestCase):
         return row
 
     def test_b2b_brand_url_resolves_b2b(self):
-        job, err = generate.parse_bulk_row(self._row(url="https://www.edstellar.com/blog/x"), 1)
+        job, err = generate.parse_bulk_row(self._row(url="https://www.brightpath.example/blog/x"), 1)
         self.assertIsNone(err)
         self.assertEqual(job["market"], "b2b")
 
@@ -1013,7 +1013,7 @@ class BrandForUrlTests(unittest.TestCase):
 
         import config
         self._patch = mock.patch.object(config, "BRANDS", {
-            "edstellar.com": {"audience": "L&D leaders", "market": "b2b"},
+            "brightpath.example": {"audience": "L&D leaders", "market": "b2b"},
         })
         self._patch.start()
 
@@ -1022,23 +1022,23 @@ class BrandForUrlTests(unittest.TestCase):
 
     def test_exact_host_matches(self):
         import config
-        self.assertEqual(config.brand_for_url("edstellar.com")["audience"],
+        self.assertEqual(config.brand_for_url("brightpath.example")["audience"],
                          "L&D leaders")
-        self.assertEqual(config.brand_for_url("https://edstellar.com/foo")["audience"],
+        self.assertEqual(config.brand_for_url("https://brightpath.example/foo")["audience"],
                          "L&D leaders")
 
     def test_www_and_subdomain_match(self):
         import config
-        self.assertEqual(config.brand_for_url("https://www.edstellar.com/")["audience"],
+        self.assertEqual(config.brand_for_url("https://www.brightpath.example/")["audience"],
                          "L&D leaders")
-        self.assertEqual(config.brand_for_url("https://blog.edstellar.com/x")["audience"],
+        self.assertEqual(config.brand_for_url("https://blog.brightpath.example/x")["audience"],
                          "L&D leaders")
 
     def test_lookalike_does_not_match(self):
         import config
-        self.assertIsNone(config.brand_for_url("https://edstellar.com.attacker.com/"))
-        self.assertIsNone(config.brand_for_url("https://notedstellar.com/"))
-        self.assertIsNone(config.brand_for_url("https://myedstellar.com/"))
+        self.assertIsNone(config.brand_for_url("https://brightpath.example.attacker.com/"))
+        self.assertIsNone(config.brand_for_url("https://notbrightpath.example/"))
+        self.assertIsNone(config.brand_for_url("https://mybrightpath.example/"))
 
     def test_none_or_empty_returns_none(self):
         import config
