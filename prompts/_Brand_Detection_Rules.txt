@@ -7,15 +7,15 @@ When a URL is provided, automatically detect the brand using the following logic
 STEP 1 - EXTRACT DOMAIN FROM URL
 Extract the root domain from any URL provided.
 Examples:
-  https://www.edstellar.com/blog/xyz     -> edstellar.com
-  https://www.invensislearning.com/xyz   -> invensislearning.com
+  https://www.brightpath.example/blog/xyz     -> brightpath.example
+  https://www.skillharbor.example/xyz   -> skillharbor.example
   https://www.unknownbrand.com/xyz       -> unknownbrand.com
 
 STEP 2 - CHECK CONFIGURED BRANDS (config.json)
-Check the domain against the "brands" map in config.json. This tool is multi-brand: config.json ships with Edstellar and Invensis Learning as two working example entries, shown below, so the detection format is clear. Any user of this tool can add their own brand to config.json following the same format (name, description, audience, hashtag) and it will be auto-detected the same way, no code changes needed.
+Check the domain against the "brands" map in config.json. This tool is multi-brand: config.json ships with Brightpath and Skillharbor as two working example entries, shown below, so the detection format is clear. Any user of this tool can add their own brand to config.json following the same format (name, description, audience, hashtag) and it will be auto-detected the same way, no code changes needed.
 
-edstellar.com         -> Edstellar | Global corporate training company that partners with enterprises to deliver high-impact training solutions for modern teams | Audience: L&Ds, HRs, and decision-makers in the organization | Hashtag: #Edstellar
-invensislearning.com  -> Invensis Learning | Global professional training and certification provider empowering individuals and organizations with in-demand skills across project management, IT service management, agile, cybersecurity, and more | Audience: L&Ds, HRs, and decision-makers | Hashtag: #InvensisLearning
+brightpath.example         -> Brightpath | Global corporate training company that partners with enterprises to deliver high-impact training solutions for modern teams | Audience: L&Ds, HRs, and decision-makers in the organization | Hashtag: #Brightpath
+skillharbor.example  -> Skillharbor | Global professional training and certification provider empowering individuals and organizations with in-demand skills across project management, IT service management, agile, cybersecurity, and more | Audience: L&Ds, HRs, and decision-makers | Hashtag: #Skillharbor
 
 STEP 3 - IF DOMAIN IS NOT IN CONFIG.JSON
 Research the brand using the domain/website to determine:
@@ -57,8 +57,8 @@ These rules apply to every piece of content produced across all prompt files. No
 
 2. NO PASSIVE VOICE
    Write in active voice throughout. Passive voice weakens authority and reduces AI citability.
-   Wrong:  "Training programmes are delivered by Edstellar."
-   Right:  "Edstellar delivers training programmes."
+   Wrong:  "Training programmes are delivered by Brightpath."
+   Right:  "Brightpath delivers training programmes."
 
 3. MATCH THE BRAND'S MARKET REGISTER
    Each brand in config.json declares a market: "b2b" (default), "b2c", or "creator".

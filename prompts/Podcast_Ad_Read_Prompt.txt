@@ -55,9 +55,9 @@ Template:
 [BRAND INTRO] -- One sentence stating what [BRAND] does and who it is for. No feature list. One clear outcome.
 [CTA] -- "Check them out at [URL]" or "Use code [DISCOUNT CODE] for [OFFER] at [URL]."
 
-DO: "This episode is brought to you by Edstellar. Edstellar helps corporate L&D teams build and deploy custom training programs in days, not months. Visit edstellar.com to see what your team could learn next."
+DO: "This episode is brought to you by Brightpath. Brightpath helps corporate L&D teams build and deploy custom training programs in days, not months. Visit brightpath.example to see what your team could learn next."
 
-AVOID: "This episode is sponsored by Edstellar, the industry-leading corporate training platform with a seamless LMS experience and best-in-class content library."
+AVOID: "This episode is sponsored by Brightpath, the industry-leading corporate training platform with a seamless LMS experience and best-in-class content library."
 
 ------------------------------------------------------------
 FORMAT B: MID-ROLL (30 TO 60 SECONDS)

@@ -76,7 +76,7 @@ HEADLINES (write 10 to 15 -- Microsoft requires a minimum of 3 to serve; more he
 Organize headlines into three categories:
 
 CATEGORY 1 -- BRAND / CREDIBILITY HEADLINES (3 to 4):
-Include the brand name and a credibility signal. Example: "Edstellar Corporate Training" / "Certified Training Programs" / "Trusted by 1,000+ Companies"
+Include the brand name and a credibility signal. Example: "Brightpath Corporate Training" / "Certified Training Programs" / "Trusted by 1,000+ Companies"
 
 CATEGORY 2 -- BENEFIT / OUTCOME HEADLINES (4 to 5):
 Lead with the result the searcher wants. Example: "Upskill Your Team in 30 Days" / "Improve Workforce Performance" / "Custom Training, Fast Results"
@@ -86,10 +86,10 @@ Mirror the search query language. Example: "Corporate Training Programs" / "Onli
 
 DESCRIPTIONS (write 3 to 4):
 
-Description 1: Lead benefit + CTA. Example: "Edstellar partners with enterprises to design, deploy, and measure training programs that build real capability. Explore programs today."
-Description 2: Social proof + outcome. Example: "Rated 4.8/5 by L&D managers across 40+ industries. See why teams choose Edstellar for workforce development."
+Description 1: Lead benefit + CTA. Example: "Brightpath partners with enterprises to design, deploy, and measure training programs that build real capability. Explore programs today."
+Description 2: Social proof + outcome. Example: "Rated 4.8/5 by L&D managers across 40+ industries. See why teams choose Brightpath for workforce development."
 Description 3: LinkedIn-targeting variant (if LinkedIn audience targeting is active): Address the job title or industry segment directly in the first clause.
-Description 4: Urgency or offer variant (if an offer exists): "Get a free training needs assessment for your team. Book a call with an Edstellar specialist this week."
+Description 4: Urgency or offer variant (if an offer exists): "Get a free training needs assessment for your team. Book a call with an Brightpath specialist this week."
 
 PINNED ELEMENTS NOTE: If one headline must always appear in Position 1 (brand name, for example), note it as [PIN TO POSITION 1]. Use pinning sparingly -- over-pinning reduces the RSA's optimization capability.
 
