@@ -41,7 +41,7 @@ jobs:
         working-directory: ${{ runner.temp }}
         run: |
           content-wiz --list
-          content-wiz --platform whitepaper --topic "Package asset test" --url edstellar.com --dry-run
+          content-wiz --platform whitepaper --topic "Package asset test" --url brightpath.example --dry-run
           python -c "import config; assert config.BRANDS, 'Packaged brand config is missing'"
           mkdir -p content-wiz-workspace
           export CONTENT_WIZ_WORKSPACE="$PWD/content-wiz-workspace"
