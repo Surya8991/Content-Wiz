@@ -8,8 +8,8 @@ description, audience, hashtag, and `market` register (`b2b` default, `b2c`,
 or `creator` - selects the voice block from `templates/_shared.py`'s
 `MARKET_VOICE_RULES` that flows into templates via `build_prompt`'s `market`
 kwarg), and `--url yourdomain.com` at generation time auto-fills the audience
-and market from the matching entry. Edstellar and
-Invensis Learning ship as example brand configs in `config.json`, not the tool's
+and market from the matching entry. Brightpath and
+Skillharbor ship as example brand configs in `config.json`, not the tool's
 identity - add, edit, or delete brand entries freely. By default the tool assembles
 fully-specified prompts and writes them to `output/` for a human to paste into an AI
 tool. With `--generate` it can also call an LLM directly and write finished content -
